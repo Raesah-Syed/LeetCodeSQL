@@ -1,0 +1,10 @@
+/* Write your T-SQL query statement below */
+with posts as (
+    SELECT distinct sub_id from submissions where parent_id is null
+)
+, sub as (
+    SELECT distinct sub_id,parent_id from submissions where parent_id is not null
+)
+SELECT p.sub_id as post_id,coalesce(count(distinct sub.sub_id),0) as number_of_comments FROM sub right join posts p on p.sub_id=sub.parent_id
+group by p.sub_id
+order by post_id 
