@@ -1,0 +1,5 @@
+with x as(SELECT id,substring(email, charindex('@',email)+1,len(email)) as email_domain FROM emails 
+where lower(email) like '%.com')
+
+SELECT email_domain, count(id) as count FROM x group by email_domain
+order by email_domain 
