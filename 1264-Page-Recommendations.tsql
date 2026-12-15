@@ -1,0 +1,8 @@
+with frnd as (
+    SELECT distinct case when user1_id=1 then user2_id else user1_id end as u from friendship where user1_id=1 or user2_id=1
+)
+
+    SELECT distinct l.page_id as recommended_page 
+    FROM likes l join frnd f on f.u = l.user_id
+    where page_id not in (SELECT distinct page_id from likes where user_id=1)
+
