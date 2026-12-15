@@ -1,0 +1,2 @@
+with x as (SELECT user_id,created_at,dateadd(day,7,created_at) as valid_date, lead(created_at) over(partition by user_id order by created_at) as next_date from users)
+SELECT distinct user_id FROM x where next_date is not null and next_date<=valid_date
