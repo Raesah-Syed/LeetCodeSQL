@@ -1,0 +1,3 @@
+with x as (SELECT salary, row_number() over (partition by department order by salary desc) as r
+FROM salaries where department in ('Marketing','Engineering'))
+SELECT top 1 abs(salary-(lead(salary) over (order by salary))) as salary_difference FROM x where r=1 
