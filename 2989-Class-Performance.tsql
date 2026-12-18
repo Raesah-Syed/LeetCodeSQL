@@ -1,0 +1,4 @@
+with x as (
+    SELECT assignment1+assignment2+assignment3 as tot from scores
+)
+SELECT max(tot)-min(tot) as difference_in_score from x
