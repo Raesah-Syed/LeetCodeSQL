@@ -1,0 +1,11 @@
+WITH ex AS (
+    SELECT experiment_name
+    FROM (VALUES ('Reading'), ('Sports'), ('Programming')) AS v(experiment_name)
+),
+pl AS (
+    SELECT platform
+    FROM (VALUES ('Android'), ('IOS'), ('Web')) AS v(platform)
+), t as (
+SELECT * FROM ex cross join pl)
+SELECT t.platform,t.experiment_name, count(experiment_id) as num_experiments FROM Experiments e right join t on e.experiment_name=t.experiment_name and e.platform=t.platform
+group by t.platform,t.experiment_name
