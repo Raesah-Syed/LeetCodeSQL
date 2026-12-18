@@ -1,0 +1,4 @@
+SELECT s.*, sum(coalesce(price,0)) as total
+FROM Salesperson s left join Customer c on s.salesperson_id=c.salesperson_id
+left join sales l on l.customer_id=c.customer_id
+group by s.salesperson_id,s.name
