@@ -1,0 +1,14 @@
+with x as (SELECT 
+user_id, 
+transaction_date,
+spend, 
+lag(spend) over (partition by user_id order by transaction_Date) as os,
+lag(spend,2) over (partition by user_id order by transaction_Date) as ts,
+row_number() over (partition by user_id order by transaction_date) as r
+from transactions)
+SELECT user_id,
+spend as third_transaction_spend,
+transaction_date as third_transaction_date
+FROM x where r=3 and spend>os and spend>ts
+order by user_id
+
