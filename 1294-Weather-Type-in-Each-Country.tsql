@@ -1,0 +1,8 @@
+with x as (SELECT country_name, avg(cast(weather_state as float)) as aw
+FROM weather w join countries c on w.country_id=c.country_id
+where w.day>'2019-10-31' and w.day<'2019-12-01'
+group by country_name)
+SELECT country_name, 
+case when aw<=15 then 'Cold' when aw>=25 then 'Hot' else 'Warm' end as weather_type
+FROM x
+--SELECT * FROM x
