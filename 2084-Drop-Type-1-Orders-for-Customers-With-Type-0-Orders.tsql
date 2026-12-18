@@ -1,0 +1,9 @@
+with z as (
+    SELECT * FROM orders where order_type=0
+)
+, o as (
+    SELECT * FROM orders where order_type=1
+)
+SELECT * FROM z 
+union 
+SELECT * FROM o where customer_id not in (SELECT distinct customer_id from z)
