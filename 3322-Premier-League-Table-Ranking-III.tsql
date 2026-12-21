@@ -1,0 +1,10 @@
+with x as (
+SELECT season_id,team_id,team_name,
+sum((wins*3)+(draws*1)) as points,
+sum(goals_for-goals_against) as goal_difference
+FROM seasonstats
+group by season_id,team_id,team_name
+)
+
+SELECT *, row_number() over (partition by season_id order by points desc, goal_difference desc, team_name) as position FROM x
+order by season_id,position,team_name
