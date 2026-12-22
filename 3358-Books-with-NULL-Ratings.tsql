@@ -1,0 +1,2 @@
+SELECT book_id,title,author,published_year FROM books where rating is null
+order by book_id
