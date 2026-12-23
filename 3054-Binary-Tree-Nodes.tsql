@@ -1,0 +1,9 @@
+with r as (
+SELECT distinct N FROM tree where p is null)
+, i as (
+    SELECT distinct P from tree where p is not null
+)
+
+SELECT N, case when n=(SELECT * FROM r) then 'Root' when n in (SELECT * from i) then 'Inner'  else 'Leaf' end as Type
+FROM Tree
+order by N
