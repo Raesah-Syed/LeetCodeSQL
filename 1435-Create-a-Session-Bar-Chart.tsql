@@ -1,0 +1,20 @@
+WITH x AS (
+    SELECT 
+        CASE WHEN duration < 300 THEN 1 ELSE 0 END AS "[0-5>",
+        CASE WHEN duration < 600 AND duration >= 300 THEN 1 ELSE 0 END AS "[5-10>",
+        CASE WHEN duration < 900 AND duration >= 600 THEN 1 ELSE 0 END AS "[10-15>",
+        CASE WHEN duration >= 900 THEN 1 ELSE 0 END AS "15 or more"
+    FROM sessions
+)
+, y as (
+SELECT *
+FROM x
+UNPIVOT (
+    total FOR bin IN (
+        "[0-5>", "[5-10>", "[10-15>", "15 or more"
+    ))p)
+
+SELECT bin,sum(total) as total FROM y 
+group by bin
+
+
