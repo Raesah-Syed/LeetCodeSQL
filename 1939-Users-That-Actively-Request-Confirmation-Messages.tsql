@@ -1,0 +1,3 @@
+with x as (SELECT user_id,datediff(second,time_stamp, lead(time_stamp) over (partition by user_id order by time_stamp))/3600.0 as nt
+FROM confirmations)
+SELECT distinct user_id FROM x where nt<=24 and nt>0
