@@ -1,0 +1,4 @@
+SELECT user_id 
+FROM emails e join texts t on e.email_id=t.email_id
+where dateadd(day,1,cast(signup_date as date))=cast(action_date as date) and t.signup_action='Verified'
+order by user_id
