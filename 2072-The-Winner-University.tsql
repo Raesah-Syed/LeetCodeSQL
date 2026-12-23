@@ -1,0 +1,15 @@
+SELECT case when
+(SELECT count(*)
+FROM NewYork where score>=90) > (
+
+SELECT count(*)
+FROM California where score>=90) then 'New York University' 
+
+when (SELECT count(*)
+FROM NewYork where score>=90) < (
+SELECT count(*)
+FROM California where score>=90) then 'California University' 
+
+else 
+'No Winner' end as winner
+
