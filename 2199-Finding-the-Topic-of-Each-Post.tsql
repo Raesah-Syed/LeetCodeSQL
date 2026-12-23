@@ -1,0 +1,21 @@
+WITH x AS (
+    SELECT DISTINCT
+        p.post_id,
+        k.topic_id
+    FROM keywords k
+    RIGHT JOIN posts p
+        ON p.content LIKE '% ' + k.word + ' %'
+        OR p.content LIKE '% ' + k.word
+        OR p.content LIKE k.word + ' %'
+        OR p.content = k.word
+)
+SELECT
+    post_id,
+    COALESCE(
+        STRING_AGG(CAST(topic_id AS VARCHAR(20)), ',')
+            WITHIN GROUP (ORDER BY topic_id),
+        'Ambiguous!'
+    ) AS topic
+FROM x
+GROUP BY post_id
+ORDER BY post_id;
