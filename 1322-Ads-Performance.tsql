@@ -1,0 +1,11 @@
+with x as (SELECT ad_id,
+sum(case when action='Clicked' then 1 else 0 end) as n
+,sum(case when action!='Ignored' then 1 else 0 end) as d
+from ads
+group by ad_id)
+
+SELECT 
+ad_id, 
+case when d=0 then 0 else round((n*100.0)/d,2) end as ctr
+FROM x
+order by ctr desc, ad_id
