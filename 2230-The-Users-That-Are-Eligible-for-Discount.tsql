@@ -1,0 +1,8 @@
+CREATE PROCEDURE getUserIDs(@startDate DATE, @endDate DATE, @minAmount INT) AS
+BEGIN
+    SELECT distinct user_id 
+    FROM purchases
+    where cast(time_stamp as date)>=@startDate and cast(time_stamp as date)<@endDate and amount>=@minAmount
+    order by user_id
+    
+END
