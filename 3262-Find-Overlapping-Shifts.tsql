@@ -1,0 +1,5 @@
+SELECT distinct e.employee_id, count(*) as overlapping_shifts
+FROM EmployeeShifts e join EmployeeShifts m on e.employee_id=m.employee_id
+and m.start_time>e.start_time and m.start_time<e.end_time 
+group by e.employee_id
+order by e.employee_id
