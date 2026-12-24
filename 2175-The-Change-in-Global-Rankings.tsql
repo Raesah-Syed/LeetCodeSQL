@@ -1,0 +1,7 @@
+with x as (
+    SELECT *, row_number() over (order by points desc,name) as r 
+FROM TeamPoints)
+, y as (
+SELECT x.team_id, row_number() over ( order by (x.points+p.points_change) desc, name) as a  FROM x join pointschange p on x.team_id=p.team_id)
+SELECT x.team_id,name, r-a as rank_diff 
+FROM y join x on x.team_id=y.team_id
