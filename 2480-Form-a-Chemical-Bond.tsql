@@ -1,0 +1,7 @@
+with m as (
+    SELECT symbol from Elements where type='Metal'
+), nm as (
+    SELECT symbol from Elements where type='Nonmetal'
+)
+SELECT m.symbol as metal,nm.symbol as nonmetal 
+FROM nm cross join m
