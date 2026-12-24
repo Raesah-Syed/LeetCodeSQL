@@ -1,0 +1,5 @@
+SELECT distinct user_id 
+FROM loans where loan_type in ('Mortgage','Refinance')
+group by user_id
+having count(distinct loan_type)>=2
+order by user_id
