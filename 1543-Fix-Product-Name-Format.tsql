@@ -1,0 +1,4 @@
+SELECT lower(trim(product_name)) as product_name, format(sale_date,'yyyy-MM') as sale_date, count(sale_id) as total
+FROM sales
+group by lower(trim(product_name)),format(sale_date,'yyyy-MM')
+order by product_name, sale_Date
