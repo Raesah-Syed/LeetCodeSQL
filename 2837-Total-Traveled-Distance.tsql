@@ -1,0 +1,4 @@
+SELECT u.*,sum(coalesce(distance,0)) as 'traveled distance'
+FROM users u left join rides r on u.user_id=r.user_id
+group by u.user_id,u.name
+order by user_id
