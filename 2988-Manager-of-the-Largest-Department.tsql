@@ -1,0 +1,11 @@
+with x as (
+SELECT dep_id,count(*) as c
+FROM employees
+group by dep_id)
+, y as (
+SELECT *, rank() over (order by c desc) as r
+FROM x )
+
+SELECT emp_name as manager_name,dep_id 
+FROM Employees where dep_id in (SELECT distinct dep_id from y where r=1) and position='Manager'
+order by dep_id
