@@ -1,0 +1,4 @@
+SELECT state, string_agg(city,', ') within group (order by city) as cities
+FROM cities
+group by state
+order by state
