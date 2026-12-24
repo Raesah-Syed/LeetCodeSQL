@@ -1,0 +1,6 @@
+with c as (
+SELECT 
+bike_number,end_time, row_number() over (partition by bike_number order by end_time desc) as r
+FROM bikes)
+SELECT bike_number,end_time FROM c where r=1
+order by end_time desc
