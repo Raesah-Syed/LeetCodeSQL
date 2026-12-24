@@ -1,0 +1,2 @@
+SELECT count(distinct customer_id) as rich_count 
+FROM store where amount>500
