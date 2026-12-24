@@ -1,0 +1,6 @@
+with x as (SELECT *, 
+row_number() over (partition by customer_id order by order_date desc) as r 
+FROM Orders)
+SELECT c.name as customer_name,c.customer_id, order_id, order_date FROM x join customers c on x.customer_id=c.customer_id
+where r<=3
+order by c.name,c.customer_id
