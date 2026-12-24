@@ -1,0 +1,6 @@
+with x as (
+    SELECT city,avg(price) as a
+    FROM listings 
+    group by city
+    )
+SELECT city FROM x where a> (select avg(price) from listings)
