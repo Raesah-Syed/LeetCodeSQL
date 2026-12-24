@@ -1,0 +1,4 @@
+SELECT 
+t.team_name as home_team,
+e.team_name as away_team
+ FROM Teams t join Teams e on t.team_name!=e.team_name
