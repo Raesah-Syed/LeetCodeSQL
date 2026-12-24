@@ -1,0 +1,11 @@
+with x as (SELECT bus_id,passenger_id , row_number() over (partition by passenger_id order by b.arrival_time) as r
+FROM Buses b join Passengers p on b.arrival_time>=p.arrival_time
+)
+, y as (
+SELECT x.bus_id, count(x.passenger_id) as passengers_cnt
+FROM x 
+where r=1
+group by x.bus_id)
+SELECT b.bus_id, coalesce(passengers_cnt,0) as passengers_cnt
+FROM buses b left join y on b.bus_id=y.bus_id
+order by bus_id
