@@ -1,0 +1,20 @@
+WITH Ordered AS (
+    SELECT 
+        id,
+        drink,
+        ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS rn
+    FROM CoffeeShop
+),
+Grouped AS (
+    SELECT 
+        id,
+        drink,
+        rn,
+        COUNT(drink) OVER (ORDER BY rn ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS grp
+    FROM Ordered
+)
+SELECT 
+    id,
+    MAX(drink) OVER (PARTITION BY grp) AS drink
+FROM Grouped
+ORDER BY rn;
