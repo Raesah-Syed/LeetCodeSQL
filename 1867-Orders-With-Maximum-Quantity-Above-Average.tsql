@@ -1,0 +1,7 @@
+with x as (
+    SELECT order_id,max(quantity) as m,
+    sum(quantity)*1.0/count(distinct product_id) as av
+    FROM OrdersDetails 
+    group by order_id
+)
+SELECT order_id FROM x where m> (SELECT max(av) from x)
