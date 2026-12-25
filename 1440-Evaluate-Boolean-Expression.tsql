@@ -1,0 +1,7 @@
+SELECT left_operand,operator,right_operand, 
+case when operator='<' and v.value<a.value then 'true' 
+when operator='>' and v.value>a.value then 'true' 
+when operator='=' and v.value=a.value then 'true' 
+else 'false' end as value
+FROM Expressions e join variables v on v.name=e.left_operand
+join variables a on a.name=e.right_operand
