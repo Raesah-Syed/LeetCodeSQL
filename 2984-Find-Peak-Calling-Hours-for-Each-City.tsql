@@ -1,0 +1,7 @@
+with x as (
+    SELECT city, DATEPART(hour, call_time) as peak_calling_hour,count(*) as number_of_calls
+FROM calls
+group by city,DATEPART(hour, call_time)), y as (
+SELECT *,rank() over (partition by city order by number_of_calls desc) as r from x )
+SELECT city,peak_calling_hour,number_of_calls FROM y where r=1
+order by peak_calling_hour desc, city desc
