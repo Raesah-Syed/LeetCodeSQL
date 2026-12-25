@@ -1,0 +1,14 @@
+SELECT DISTINCT a.X, a.Y
+FROM Coordinates a
+JOIN Coordinates b
+  ON a.X = b.Y AND a.Y = b.X
+WHERE a.X < a.Y
+
+UNION
+
+SELECT X, Y
+FROM Coordinates
+WHERE X = Y
+GROUP BY X, Y
+HAVING COUNT(*) >= 2
+ORDER BY X, Y;
